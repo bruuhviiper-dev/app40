@@ -1,6 +1,7 @@
 import 'package:share_plus/share_plus.dart';
 
 import '../data/verses.dart';
+import 'ads_service.dart';
 import 'rate_prompt.dart';
 
 /// Compartilhamento de frases. Compartilhar é uma AÇÃO POSITIVA → alimenta o
@@ -13,5 +14,6 @@ class ShareHelper {
       ShareParams(text: '"${verse.text}"\n\n— $appName'),
     );
     await RatePrompt.registerPositiveAction();
+    AdsService.instance.registerActionAndMaybeShow();
   }
 }

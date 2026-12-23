@@ -8,6 +8,7 @@ import '../core/theme/app_text_styles.dart';
 import '../data/verses.dart';
 import '../l10n/strings.dart';
 import '../services/app_state.dart';
+import '../services/ads_service.dart';
 import '../services/share_helper.dart';
 import '../services/verse_image_share.dart';
 import '../shared/widgets/category_grid.dart';
@@ -36,9 +37,12 @@ class HomeBody extends StatefulWidget {
 class _HomeBodyState extends State<HomeBody> {
   Verse? _override; // "Nova frase" (null = frase do dia)
 
-  void _openDetail(Verse v) => Navigator.of(context).push(
-        MaterialPageRoute(builder: (_) => VerseDetailScreen(verse: v)),
-      );
+  void _openDetail(Verse v) {
+    AdsService.instance.registerActionAndMaybeShow();
+    Navigator.of(context).push(
+      MaterialPageRoute(builder: (_) => VerseDetailScreen(verse: v)),
+    );
+  }
 
   Future<void> _toggleFavorite(Verse v) async {
     final t = T.of(context);
