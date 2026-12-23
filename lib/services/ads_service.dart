@@ -22,12 +22,12 @@ class AdsService with WidgetsBindingObserver {
   static const _testAppOpen = 'ca-app-pub-3940256099942544/9257395921';
   static const _testNative = 'ca-app-pub-3940256099942544/2247696110';
 
-  // IDs REAIS — Mensagens de Natal e Ano Novo (AdMob, conta Beggins).
-  static const _realBanner = 'ca-app-pub-5880219350817278/7862350478';
-  static const _realInterstitial = 'ca-app-pub-5880219350817278/4046073594';
-  static const _realRewarded = 'ca-app-pub-5880219350817278/6549268803';
-  static const _realAppOpen = 'ca-app-pub-5880219350817278/3152949270';
-  static const _realNative = 'ca-app-pub-5880219350817278/5779112614';
+  // IDs REAIS — Mensagens de Natal e Ano Novo (AdMob app ~5095488859).
+  static const _realBanner = 'ca-app-pub-5880219350817278/3115340110';
+  static const _realInterstitial = 'ca-app-pub-5880219350817278/9409285726';
+  static const _realRewarded = 'ca-app-pub-5880219350817278/1802258441';
+  static const _realAppOpen = 'ca-app-pub-5880219350817278/3124601481';
+  static const _realNative = 'ca-app-pub-5880219350817278/1494302530';
   static bool _ph(String id) => id.contains('0000000000');
 
   bool _initialized = false;
@@ -42,7 +42,7 @@ class AdsService with WidgetsBindingObserver {
   DateTime? _lastAppOpenShown;
   bool _showingFullScreenAd = false;
 
-  static const int interstitialEvery = 10;
+  static const int interstitialEvery = 5;
   int _actionsSinceLastAd = 0;
   DateTime? _lastInterstitialShown;
 
@@ -195,7 +195,7 @@ class AdsService with WidgetsBindingObserver {
     if (!_supported || adsRemoved || _showingFullScreenAd) return;
     final now = DateTime.now();
     if (_lastAppOpenShown != null &&
-        now.difference(_lastAppOpenShown!) < const Duration(minutes: 4)) {
+        now.difference(_lastAppOpenShown!) < const Duration(minutes: 3)) {
       return;
     }
     final ad = _appOpenAd;

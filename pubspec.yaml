@@ -2,7 +2,7 @@
 description: "Mensagens de Natal e Ano Novo â€” boas festas todos os dias."
 publish_to: 'none'
 
-version: 1.0.1+3
+version: 1.0.2+4
 
 environment:
   sdk: ^3.12.1
