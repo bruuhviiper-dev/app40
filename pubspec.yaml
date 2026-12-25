@@ -1,8 +1,8 @@
-name: mensagens_de_natal
+﻿name: mensagens_de_natal
 description: "Mensagens de Natal e Ano Novo â€” boas festas todos os dias."
 publish_to: 'none'
 
-version: 1.0.2+5
+version: 1.0.2+6
 
 environment:
   sdk: ^3.12.1
